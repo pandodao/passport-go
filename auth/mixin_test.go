@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/fox-one/mixin-sdk-go/v2"
+	"github.com/fox-one/mixin-sdk-go/v3"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -16,10 +16,8 @@ func TestValidateMixinToken(t *testing.T) {
 	assert.True(t, IsError(err, ErrCodeBadMixinToken))
 }
 
-func TestMixinClientUserAgent(t *testing.T) {
+func TestAuthorizeMixinToken(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		t.Log(r.Header.Get("User-Agent"))
-		assert.Equal(t, getUserAgent(), r.Header.Get("User-Agent"))
 		w.Header().Set("X-Request-Id", r.Header.Get("X-Request-Id"))
 		w.WriteHeader(http.StatusOK)
 		w.Write([]byte(`{"data":{"identity_number":"1234567890","user_id":"5c4f30a6-1f49-43c3-b37b-c01aae5191af"}}`))

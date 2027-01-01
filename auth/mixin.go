@@ -5,28 +5,15 @@ import (
 	"context"
 	"encoding/hex"
 	"fmt"
-	"os"
-	"path"
 	"time"
 
 	"github.com/asaskevich/govalidator"
 	"github.com/ethereum/go-ethereum/common"
-	"github.com/fox-one/mixin-sdk-go/v2"
+	"github.com/fox-one/mixin-sdk-go/v3"
 	"github.com/gofrs/uuid"
 	"github.com/golang-jwt/jwt/v4"
 	"github.com/pandodao/passport-go/mvm"
 )
-
-func init() {
-	// bind process name to mixin client
-	client := mixin.GetRestyClient()
-	client.SetHeader("User-Agent", getUserAgent())
-}
-
-func getUserAgent() string {
-	process := path.Base(os.Args[0])
-	return fmt.Sprintf("mixin-sdk-go/v2/%s", process)
-}
 
 func (a *Authorizer) AuthorizeMixinToken(ctx context.Context, token string) (*User, error) {
 	if err := validateMixinToken(token, a.issuers); err != nil {
